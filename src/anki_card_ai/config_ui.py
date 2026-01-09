@@ -2,8 +2,9 @@ from aqt import mw
 from aqt.qt import (QDialog, QVBoxLayout, QFormLayout, QComboBox, QLineEdit,
                     QPushButton, QLabel, QHBoxLayout)
 from PyQt6 import QtCore
+from aqt.utils import showInfo
 
-from .config import Config, AllProvider, QianWenProvider
+from .config import Config, AllProvider
 
 
 class SettingsDialog(QDialog):
@@ -39,6 +40,7 @@ class SettingsDialog(QDialog):
 
         self.model_box = QComboBox()
         self._update_model_list(self.cfg.provider)
+        self.model_box.setCurrentText(self.cfg.model)
 
         self.api_key = QLineEdit(self.cfg.api_key)
         self.api_key.setEchoMode(QLineEdit.EchoMode.Password)
@@ -95,3 +97,4 @@ class SettingsDialog(QDialog):
         self.cfg.update(new_config)
         self.impt.setEnabled(
             bool(api_key and api_key.strip()))
+        showInfo("Settings saved")
